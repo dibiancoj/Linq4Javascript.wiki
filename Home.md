@@ -15,14 +15,11 @@ I wanted to learn TypeScript along with building a linq library which had method
 _declare my array that I will query_  
 `var _Array= [];`    
 
-    //let's throw some sample data into my array
-    for (var i = 0; i < 10; i++) {  
-        _Array.push({  
-            id: i,  
-            txt: i.toString(),  
-            subArray: [1,2,3]  
-        });  
-    }  
+_let's throw some sample data into my array_  
+`for (var i = 0; i < 10; i++) `   
+`{`   
+   `_Array.push({ id: i, txt: i.toString(), subArray: [1,2,3] }); `   
+`}  `
 
 Let's run a sample where clause (the return value will be a iterator)  
 `var myQuery = _Array.Where(function (x) { return x.id > 5; });`
