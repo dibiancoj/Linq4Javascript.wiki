@@ -170,7 +170,7 @@ Description: First Item If Predicate Found, If Multiple Items Are Found Then Err
 Note: You can call SingleOrDefault() (with no function) to get the single item (error if not found)   
 Example: `var myFirstItem = _Array.SingleOrDefault(function (x) { return x.id == 5; });`  
 
-* Single(function(T): boolean): T?       
+* Single(function(T): boolean): T (multiple items found will raise an error)       
 Description: First Item If Predicate Found, If Multiple Items Are Found Then Error Is Raised. If Nothing Is Found Then Error Is Raised.   
 Note: You can call Single() (with no function) to get the single item (error if not found)   
 Example: `var myFirstItem = _Array.Single(function (x) { return x.id == 5; });`  
