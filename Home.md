@@ -10,9 +10,9 @@ I wanted to learn TypeScript along with building a linq library which had method
 * You can use the Typescript file for type safety or use the .js version for plain old Javascript.
 * Drastically outperforms Underscore.js in Chrome, Firefox, and Safari
 
-**Samples**
+**Basic Example**
 
-_declare my array that I will query_  
+_declare my array that I will represent my data source_  
 `var _Array= [];`    
 
 _let's throw some sample data into my array_  
@@ -21,7 +21,7 @@ _let's throw some sample data into my array_
    `_Array.push({ id: i, txt: i.toString(), subArray: [1,2,3] }); `   
 `}  `
 
-Let's run a sample where clause (the return value will be a iterator)  
+Let's run a sample where I filter any record where Id > 5. The return value will be a iterator.     
 `var myQuery = _Array.Where(function (x) { return x.id > 5; });`
 
 How do I get my results from my query above?  
