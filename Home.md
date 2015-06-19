@@ -12,16 +12,16 @@ I wanted to learn TypeScript along with building a linq library which had method
 
 **Basic Example**
 
-_declare my array that I will represent my data source_  
-`var _Array= [];`    
+    //declare my array that I will represent my data source  
+    var _Array= [];`    
 
-_let's throw some sample data into my array_  
-`for (var i = 0; i < 10; i++) `   
-`{`   
-   `_Array.push({ id: i, txt: i.toString(), subArray: [1,2,3] }); `   
-`}  `
+    //let's throw some sample data into my array  
+    for (var i = 0; i < 10; i++)    
+    {   
+       _Array.push({ id: i, txt: i.toString(), subArray: [1,2,3] });    
+    }  
 
-_Let's run a sample where I filter any record where Id > 5. The return value will be a iterator._   
+//Let's run a sample where I filter any record where Id > 5. The return value will be a iterator.   
 `var myQuery = _Array.Where(function (x) { return x.id > 5; });`
 
 How do I get my results from my query above?  
@@ -29,33 +29,34 @@ How do I get my results from my query above?
 `var results = _Array.Where(function (x) { return x.id > 5; }).ToArray();`
 
 * I could also run though the results 1 at a time. This would reduce memory because we never have to materialize a large array when calling ToArray().  
-_Holds the current item of the result set_  
-`var CurrentResult;`
 
-_Checks the query to see if we have any more records that are returned from the query_
-`while ((CurrentResult = QueryToRun.Next()).CurrentStatus !== ToracTechnologies.JLinq.IteratorStatus.Completed)`   
-`{ `   
-  _do something with my result_   
-`var myResultItem = CurrentResult.CurrentItem;  `  
-`}`
+             //Holds the current item of the result set  
+             var CurrentResult;
+
+             //Checks the query to see if we have any more records that are returned from the query
+             while ((CurrentResult = QueryToRun.Next()).CurrentStatus !== ToracTechnologies.JLinq.IteratorStatus.Completed)   
+             {    
+                   //do something with my result   
+                   var myResultItem = CurrentResult.CurrentItem;     
+             }
 
 ***
 
 **Chaining Methods**  
 You can chain query methods together. No data will be evaluated until ToArray() or the .Next() method is called. 
 This method when ToArray() or .Next() is called would return an array of ints. (id is an int off of my object in the collection)  
-`var myQuery = _Array.Where(function (x) { return x.id > 5; }).Select(function(x){ return { x.id;});`  
+     var myQuery = _Array.Where(function (x) { return x.id > 5; }).Select(function(x){ return { x.id;});  
 
-Or I could split my queries such as the following:  
-_build the start of my query_  
-`var myQuery = _Array.Where(function (x) { return x.id > 5; })`
+     //Or I could split my queries such as the following:  
+     //build the start of my query
+     var myQuery = _Array.Where(function (x) { return x.id > 5; })
 
-_if i have some boolean i want to check._    
-`if (OnlyTakeTop5Items)`  
-`{`  
-      _go sort the items and only take 5 items_  
-      `var myResults= myQuery.OrderBy(function(x){ return x.id; }).Take(5).ToArray();`  
-`}`  
+     //if i have some boolean i want to check.    
+     if (OnlyTakeTop5Items)
+     {  
+      //go sort the items and only take 5 items  
+      var myResults= myQuery.OrderBy(function(x){ return x.id; }).Take(5).ToArray();  
+     }  
 
 ***
 
@@ -84,15 +85,15 @@ Example: `var myQuery = _Array.Select(function (x) { return { newId: x.id+1}; })
 Description: This will select every subArray property. Mainly used to flatten out sub properties.   
 Example:  
 
-_Sample Data_   
-`Object 1 = { id: 1, lst: [1,2,3]};`   
-`Object 2 = { id: 2, lst: [4,5,6]};`    
+     _Sample Data_   
+     `Object 1 = { id: 1, lst: [1,2,3]};`   
+     `Object 2 = { id: 2, lst: [4,5,6]};`    
 
-_Syntax_   
-`var myQuery = _Array.SelectMany(function (x) { return x.lst;}).ToArray();`  
+     _Syntax_   
+     `var myQuery = _Array.SelectMany(function (x) { return x.lst;}).ToArray();`  
 
-_Result Of Query_   
-`Results: [1,2,3,4,5,6] `   
+     _Result Of Query_   
+     `Results: [1,2,3,4,5,6] `   
 
 * Take(number): Query(T)        
 Description: Only returns the x number of elements where the predicate evaluates to true.   
@@ -216,10 +217,13 @@ Example: `var myTakeWhileResult=  _Array.TakeWhile(function(x){ return x.id > 2;
 
 * Aggregate(function(WorkingT: T, CurrentT: T): T): Query(T)        
 Description: creates a running total "T" then passes it in for each element   
-Example: `var QueryToAggregate: Array<number> = [1, 2, 3, 4];`  
+Example: 
+
+` //datasource `   
+` var QueryToAggregate: Array<number> = [1, 2, 3, 4];`  
 
 `    //go build the query`  
-``    var ResultOfQuery = QueryToAggregate.Where(x => x > 2).Aggregate((WorkingT, CurrentT) => WorkingT + CurrentT);`  
+`    var ResultOfQuery = QueryToAggregate.Where(x => x > 2).Aggregate((WorkingT, CurrentT) => WorkingT + CurrentT);`  
 
 *** 
 
@@ -227,20 +231,20 @@ Example: `var QueryToAggregate: Array<number> = [1, 2, 3, 4];`
 
 If I have a scenario where I might have a filter / may not. I can declare the array AsQueryable. Using AsQueryable() will simplify the syntax.  
 
-`ie: var query = List.AsQueryable();`    
+     ie: var query = List.AsQueryable();    
 
-`if (filter1 != null)`      
-`{`    
-`query = query.Where(function(x .....))`  
-`}`  
+     if (filter1 != null)      
+     {    
+          query = query.Where(function(x .....))  
+     }  
 
-`if (filter2 != null)`  
-`{`   
-`query = query.Where(function(x......))`   
-`}`    
+     if (filter2 != null)  
+     {   
+          query = query.Where(function(x......))   
+     }  
 
-//grab the results  
-`var results = query.ToArray();`
+     //grab the results  
+     var results = query.ToArray();
 
 ***
 ### Other Collection Types
@@ -252,13 +256,14 @@ Instead of calling .ToArray() you can push the results to a dictionary. The func
 You can also use a composite key   
 `var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return { Id: x.Id, Id2: x.Id2;});` 
 
-**A dictionary has the following methods**  
-     * ContainsKey(TKeyValue): boolean --> Does the key value exists in the dictionary  
-     * Count(): integer --> How many items exist in the dictionary  
-     * GetItem(TKeyValue): TValue --> Returns the value of the KeyValuePair if its exists. Returns null if we can't find the item in the dictionary.  
-     * Keys(): Array(TKeyValue) --> Gets all the keys in the dictionary and returns them. Array Of Keys  
-     * Values(): Array(TValue) --> Gets all the values in the dictionary and returns them. Array Of Values  
-     * GetAllItems(): Array(TKey,TValue) -->Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)   
+**Methods** 
+   
+      * ContainsKey(TKeyValue): boolean --> Does the key value exists in the dictionary  
+      * Count(): integer --> How many items exist in the dictionary  
+      * GetItem(TKeyValue): TValue --> Returns the value of the KeyValuePair if its exists. Returns null if we can't find the item in the dictionary.  
+      * Keys(): Array(TKeyValue) --> Gets all the keys in the dictionary and returns them. Array Of Keys  
+      * Values(): Array(TValue) --> Gets all the values in the dictionary and returns them. Array Of Values  
+      * GetAllItems(): Array(TKey,TValue) -->Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)   
 
 ***
 **Hash Sets**
@@ -270,13 +275,8 @@ Instead of pushing things to an array or a dictionary you can push it to a hashs
 **Methods**
 
 	* ContainsItem(T): boolean --> Tries to find the key / object in the hashset
-
 	* Add(T): boolean --> Add an item to the hashset. Will return true if it was added. Returns false if it already exists in the hashset
-
 	* Values(): Array(T) --> Gets all the values in the hashset
-
 	* Remove(T) - Removes the item pased in
-
 	* BuildHashSet(HashSetDataSource: Iterator(TValue)) --> Builds a hashset from a Iterator, so if we have an iterator we don't need to materialize that AND a hashset and a key selector
-
 	* Count(): integer --> Gets the count of items in the hashset
