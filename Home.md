@@ -57,7 +57,7 @@ _if i have some boolean i want to check._
 **Methods**  
 Below are the list of the rest of the methods we have in the library  
 
-*  Where(function(T): boolean): Iterator(T)   
+*  Where(function(T): boolean): Query(T)   
 Description: Will only return items in the collection where the predicate evaluates to true.   
 Example: `var myQuery = _Array.Where(function (x) { return x.id > 5; }).ToArray();`  
 
@@ -71,11 +71,11 @@ Description: Returns the first item where the predicate evaluates to true. If no
 Notes: You can call First() (with no function) to get the first item (error if not found)   
 Example: `var myFirstItem = _Array.First(function (x) { return x.id == 5; });`  
 
-* Select(function(T): any): Iterator(any)      
+* Select(function(T): any): Query(any)      
 Description: Returns the result of object after it has been passed into the function. Used to transform T.   
 Example: `var myQuery = _Array.Select(function (x) { return { newId: x.id+1}; }).ToArray();`  
 
-*  SelectMany(function(T): Array(TProperty) [Property Of Collection To Flatten]): Iterator(TProperty)       
+*  SelectMany(function(T): Array(TProperty) [Property Of Collection To Flatten]): Query(TProperty)       
 Description: This will select every subArray property. Mainly used to flatten out sub properties.   
 Example:  
 
@@ -89,11 +89,11 @@ _Syntax_
 _Result Of Query_   
 `Results: [1,2,3,4,5,6] `   
 
-* Take(number): Iterator(number)        
+* Take(number): Query(T)        
 Description: Only returns the x number of elements where the predicate evaluates to true.   
 Example: `var my2Items= _Array.Where(function (x) { return x.id > 5; }).Take(2).ToArray();`  
 
-* Skip(number): Iterator(number)        
+* Skip(number): Query(T)        
 Description: Skips over the first x number of elements where the predicate evaluates to true.   
 Example: `var myItems = _Array.Where(function (x) { return x.id > 5; }).Skip(2).ToArray();`  
 
@@ -119,7 +119,7 @@ Description: Returns the last item in the collection that evaluates to true.
 Note: You don't have to pass in a function. This will just return the last item in the collection / query.    
 Example: `var lastItem = _Array.Last(function(x){ return x.id < 9; });`  
 
-* Distinct(function(T) : TProperty(any)) : Array(TProperty)       
+* Distinct(function(T) : TProperty(any)): Array(TProperty)       
 Description: Returns a list of the distinct values of the property passed in   
 Example: `var distinctIds = _Array.Distinct(function(x){ return x.id; }).ToArray();`  
 
@@ -139,15 +139,15 @@ Example: `var sumOfIds =  _Array.Select(function(x){ return x.id; }).Sum();`
 Description: Returns the average of the numbers in the collection.   
 Example: `var avgerageOfIds =  _Array.Select(function(x){ return x.id; }).Average();`  
 
-* GroupBy(function(T): TGroupByField(any)) : GroupableIterator(TGroupByField, T)      
+* GroupBy(function(T): TGroupByField(any)) : Query(TGroupByField, T)      
 Description Returns an array of Keys with an array of items in that key.   
 Example: `var groupedData =  _Array.GroupBy(function(x){ return x.id; });`  
 
-* OrderBy(function(T): TSortByProperty(any)) : OrderByIterator(T)      
+* OrderBy(function(T): TSortByProperty(any)) : Query(T)      
 Description:  Returns a sorted array by the property passed in.   
 Example: `var sortedData = _Array.Where(function (x) { return x.id > 5; }).OrderBy(Function(x){ return x.id; });`  
 
-* OrderByDescending(function(T): TSortByProperty(any)) : OrderByIterator(T)       
+* OrderByDescending(function(T): TSortByProperty(any)) : Query(T)       
 Description: Returns a desc sorted array by the property passed in.   
 Example: `var sortedData = _Array.Where(function (x) { return x.id > 5; }).OrderByDescending(Function(x) { return x.id; });`  
 
@@ -161,7 +161,7 @@ Or to secondary sort by desc then use:
 You can keep tacking on additional sort columns:  
 `OrderBy(...).ThenBy(function(x){ return x.Id2;}).ThenBy(function(x){return x.Id3;});`  
 ***
-* Paginate(function(T) CurrentPageNumber: number, HowManyRecordsPerPage: number): Array<T>  
+* Paginate(function(T) CurrentPageNumber: number, HowManyRecordsPerPage: number): Array(T)  
 Description: Pages the data and only returns the current page of data.
 Example: `var myPagedData= _Array.Paginate(1, 100);`  
 
@@ -175,41 +175,41 @@ Description: First Item If Predicate Found, If Multiple Items Are Found Then Err
 Note: You can call Single() (with no function) to get the single item (error if not found)   
 Example: `var myFirstItem = _Array.Single(function (x) { return x.id == 5; });`  
 
-* Concat(function(T): Array(T): Iterator(T)        
+* Concat(function(T): Array(T): Query(T)        
 Description: Combines both sets of data into one dataset.   
 Note: Concat *does not* removes duplicate values    
 Example: `var myConcatResult = _Array.Concat(_AnotherArray);`  
 or  
 Example 2: `var myConcatResult = _Array.Where(x => x.Id == 1).Concat(_AnotherArray);`  
 
-* ConcatQuery(function(T): Iterator(T)): Iterator(T)           
+* ConcatQuery(function(T): Iterator(T)): Query(T)           
 Description: Combines both sets of data into one dataset.   
 Note: Concat *does not* removes duplicate values    
 Example: `var myConcatQuery = _Array.ConcatQuery(_AnotherArray.Where(x => x.Id == 1));`  
 or  
 Example2: `var myConcatQuery = _Array.Where(x => x.Id == 1).ConcatQuery(_AnotherArray.Where(x => x.Id == 1));`  
 
-* Union(function(T): Array(T)): Iterator(T)         
+* Union(function(T): Array(T)): Query(T)         
 Description: Combines both sets of data into one dataset. Removes any duplicate items.   
 Example: `var myUnionResult = _Array.Union(_AnotherArray);`  
 or  
 Example2: `var myUnionResult = _Array.Where(x => x.Id == 1).Union(_AnotherArray);`  
 
-* UnionQuery(function(T): Iterator(T)): Iterator(T)        
+* UnionQuery(function(T): Iterator(T)): Query(T)        
 Description: Combines both sets of data into one dataset. Removes any duplicate items.   
 Example: `var myUnionResult = _Array.UnionQuery(_AnotherArray.Where(x => x.Id == 1));`  
 or  
 Example2: `var myUnionResult = _Array.Where(x => x.Id == 1).UnionQuery(_AnotherArray.Where(x => x.Id == 1));`  
 
-* SkipWhile(function(T): boolean): Iterator(T)         
+* SkipWhile(function(T): boolean): Query(T)         
 Description: Will Bypasses elements in a sequence as long as a specified condition is true and then returns the remaining elements. "Where" will return everything that meet the condition. SkipWhile will find the first element where the condition is met, and return the rest of the elements.   
 Example: `var mySkipWhileResult=  _Array.SkipWhile(function(x){ return x.id > 2; });`  
 
-* TakeWhile(function(T): boolean): Iterator(T)        
+* TakeWhile(function(T): boolean): Query(T)        
 Description: Will return all the elements before the test no longer passes. "Where" will return everything that meet the condition. TakeWhile will exit the routine wasn't it doesn't pass the expression   
 Example: `var myTakeWhileResult=  _Array.TakeWhile(function(x){ return x.id > 2; });`  
 
-* Aggregate(function(WorkingT: T, CurrentT: T): T): Iterator(T)        
+* Aggregate(function(WorkingT: T, CurrentT: T): T): Query(T)        
 Description: creates a running total "T" then passes it in for each element   
 Example: `var QueryToAggregate: Array<number> = [1, 2, 3, 4];`  
 
