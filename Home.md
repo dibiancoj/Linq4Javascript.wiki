@@ -32,6 +32,7 @@ How do I get my results from my query above?
 _Holds the current item of the result set_  
 `var CurrentResult;`
 
+_Checks the query to see if we have any more records that are returned from the query_
 `while ((CurrentResult = QueryToRun.Next()).CurrentStatus !== ToracTechnologies.JLinq.IteratorStatus.Completed)`   
 `{ `   
   _do something with my result_   
