@@ -147,7 +147,7 @@ Example: `var groupedData =  _Array.GroupBy(function(x){ return x.id; });`
 Description:  Returns a sorted array by the property passed in.   
 Example: `var sortedData = _Array.Where(function (x) { return x.id > 5; }).OrderBy(Function(x){ return x.id; });`  
 
-* OrderByDescending(function(T) - return sort property value) 
+* OrderByDescending(function(T) - return sort property value)   
 Description: Returns a desc sorted array by the property passed in.   
 Example: `var sortedData = _Array.Where(function (x) { return x.id > 5; }).OrderByDescending(Function(x) { return x.id; });`  
 
@@ -165,12 +165,12 @@ You can keep tacking on additional sort columns:
 Description: Pages the data and only returns the current page of data.
 Example: `var myPagedData= _Array.Paginate(1, 100);`  
 
-* SingleOrDefault(function(T) - return boolean): 
+* SingleOrDefault(function(T) - return boolean):    
 Description: First Item If Predicate Found, If Multiple Items Are Found Then Error Is Raised. If Nothing Is Found Then Null Is Returned  
 Note: You can call SingleOrDefault() (with no function) to get the single item (error if not found)   
 Example: `var myFirstItem = _Array.SingleOrDefault(function (x) { return x.id == 5; });`  
 
-* Single(function(T) - return boolean): 
+* Single(function(T) - return boolean):    
 Description: First Item If Predicate Found, If Multiple Items Are Found Then Error Is Raised. If Nothing Is Found Then Error Is Raised.   
 Note: You can call Single() (with no function) to get the single item (error if not found)   
 Example: `var myFirstItem = _Array.Single(function (x) { return x.id == 5; });`  
@@ -182,7 +182,7 @@ Example: `var myConcatResult = _Array.Concat(_AnotherArray);`
 or  
 Example 2: `var myConcatResult = _Array.Where(x => x.Id == 1).Concat(_AnotherArray);`  
 
-* ConcatQuery(Query(T)): Iterator 
+* ConcatQuery(Query(T)): Iterator    
 Description: Combines both sets of data into one dataset.   
 Note: Concat *does not* removes duplicate values    
 Example: `var myConcatQuery = _Array.ConcatQuery(_AnotherArray.Where(x => x.Id == 1));`  
