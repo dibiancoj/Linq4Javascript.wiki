@@ -57,7 +57,7 @@ _if i have some boolean i want to check._
 **Methods**  
 Below are the list of the rest of the methods we have in the library  
 
-*  Where(function(T): boolean): Iterator<T>   
+*  Where(function(T): boolean): Iterator Of T   
 Description: Will only return items in the collection where the predicate evaluates to true.   
 Example: `var myQuery = _Array.Where(function (x) { return x.id > 5; }).ToArray();`  
 
