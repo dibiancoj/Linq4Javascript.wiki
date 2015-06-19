@@ -21,7 +21,7 @@ _let's throw some sample data into my array_
    `_Array.push({ id: i, txt: i.toString(), subArray: [1,2,3] }); `   
 `}  `
 
-_Let's run a sample where I filter any record where Id > 5. The return value will be a iterator.     _
+_Let's run a sample where I filter any record where Id > 5. The return value will be a iterator._   
 `var myQuery = _Array.Where(function (x) { return x.id > 5; });`
 
 How do I get my results from my query above?  
