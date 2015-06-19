@@ -38,6 +38,8 @@ _Holds the current item of the result set_
 `var myResultItem = CurrentResult.CurrentItem;  `  
 `}`
 
+***
+
 **Chaining Methods**  
 You can chain query methods together. No data will be evaluated until ToArray() or the .Next() method is called. 
 This method when ToArray() or .Next() is called would return an array of ints. (id is an int off of my object in the collection)  
