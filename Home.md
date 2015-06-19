@@ -54,6 +54,8 @@ _if i have some boolean i want to check._
       `var myResults= myQuery.OrderBy(function(x){ return x.id; }).Take(5).ToArray();`  
 `}`  
 
+***
+
 **Methods**  
 Below are the list of the rest of the methods we have in the library  
 
