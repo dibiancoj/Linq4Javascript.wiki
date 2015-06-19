@@ -209,6 +209,27 @@ _creates a running total "T" then passes it in for each element_
 `    //go build the query`  
 ``    var ResultOfQuery = QueryToAggregate.Where(x => x > 2).Aggregate((WorkingT, CurrentT) => WorkingT + CurrentT);`  
 
+*** 
+
+**AsQueryable**
+
+If I have a scenario where I might have a filter / may not. I can declare the array AsQueryable. Using AsQueryable() will simplify the syntax.  
+
+`ie: var query = List.AsQueryable();`    
+
+`if (filter1 != null)`      
+`{`    
+`query = query.Where(function(x .....))`  
+`}`  
+
+`if (filter2 != null)`  
+`{`   
+`query = query.Where(function(x......))`   
+`}`    
+
+//grab the results  
+`var results = query.ToArray();`
+
 ***
 **Hash Sets**
 Instead of pushing things to an array or a dictionary you can push it to a hashset. This uses an object behind the scenes for fast item lookup.  
