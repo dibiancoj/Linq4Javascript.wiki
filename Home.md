@@ -53,7 +53,7 @@ _build the start of my query_
 _if i have some boolean i want to check._    
 `if (OnlyTakeTop5Items)`  
 `{`  
-      `//go sort the items and only take 5 items`  
+      _go sort the items and only take 5 items_  
       `var myResults= myQuery.OrderBy(function(x){ return x.id; }).Take(5).ToArray();`  
 `}`  
 
@@ -247,20 +247,18 @@ If I have a scenario where I might have a filter / may not. I can declare the ar
 ***
 **Dictionaries**  
 Instead of calling .ToArray() you can push the results to a dictionary. The function passed into the ToDictionary is the dictionary key selector.  
-`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return x.id;});`
+`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return x.id;});`   
 
+You can also use a composite key   
+`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return { Id: x.Id, Id2: x.Id2;});` 
 
 **A dictionary has the following methods**  
-     * ContainsKey(key value to test) - Returns true / false if the key value exists in the dictionary  
-     * Count - Returns int. How many items exist in the dictionary  
-     * GetItem(key value to get) - Returns the value of the dictionary if its exists. Returns null if we can't find the item in the dictionary.  
-     * Keys() - Gets all the keys in the dictionary and returns them. Array Of Keys  
-     * Values() - Gets all the values in the dictionary and returns them. Array Of Values  
-     * GetAllItems() - Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)  
-
-_Additional Dictionary Information_  
-Dictionaries support a composite key ie:  { Id: x.Id, Id2: x.Id2 };  
-`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return { Id: x.Id, Id2: x.Id2;});`  
+     * ContainsKey(TKeyValue): boolean --> Does the key value exists in the dictionary  
+     * Count(): integer --> How many items exist in the dictionary  
+     * GetItem(TKeyValue): TValue --> Returns the value of the KeyValuePair if its exists. Returns null if we can't find the item in the dictionary.  
+     * Keys(): Array(TKeyValue) --> Gets all the keys in the dictionary and returns them. Array Of Keys  
+     * Values(): Array(TValue) --> Gets all the values in the dictionary and returns them. Array Of Values  
+     * GetAllItems(): Array(TKey,TValue) -->Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)   
 
 ***
 **Hash Sets**
@@ -271,14 +269,14 @@ Instead of pushing things to an array or a dictionary you can push it to a hashs
 
 **Methods**
 
-	* ContainsItem(ItemToRetrieve: TValue): boolean - Tries to find the key / object in the hashset
+	* ContainsItem(T): boolean --> Tries to find the key / object in the hashset
 
-	* Add(ValueToAdd: TValue): boolean - Add an item to the hashset. Will return true if it was added. Returns false if it already exists in the hashset
+	* Add(T): boolean --> Add an item to the hashset. Will return true if it was added. Returns false if it already exists in the hashset
 
-	* Values(): Array<TValue>- Gets all the values in the hashset
+	* Values(): Array(T) --> Gets all the values in the hashset
 
-	* Remove(KeyToRemove: TValue) -Removes an item
+	* Remove(T) - Removes the item pased in
 
-	* BuildHashSet(HashSetDataSource: Iterator<TValue> - Builds a hashset from a Iterator, so if we have an iterator we don't need to materialize that AND a hashset and a key selector
+	* BuildHashSet(HashSetDataSource: Iterator(TValue)) --> Builds a hashset from a Iterator, so if we have an iterator we don't need to materialize that AND a hashset and a key selector
 
-	* Count(): number - Gets the count of items in the hashset
+	* Count(): integer --> Gets the count of items in the hashset
