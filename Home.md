@@ -57,24 +57,6 @@ _if i have some boolean i want to check._
       `var myResults= myQuery.OrderBy(function(x){ return x.id; }).Take(5).ToArray();`  
 `}`  
 
-
-**Dictionaries**  
-Instead of calling .ToArray() you can push the results to a dictionary. The function passed into the ToDictionary is the dictionary key selector.  
-`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return x.id;});`
-
-
-**A dictionary has the following methods**  
-     * ContainsKey(key value to test) - Returns true / false if the key value exists in the dictionary  
-     * Count - Returns int. How many items exist in the dictionary  
-     * GetItem(key value to get) - Returns the value of the dictionary if its exists. Returns null if we can't find the item in the dictionary.  
-     * Keys() - Gets all the keys in the dictionary and returns them. Array Of Keys  
-     * Values() - Gets all the values in the dictionary and returns them. Array Of Values  
-     * GetAllItems() - Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)  
-
-_Additional Dictionary Information_  
-Dictionaries support a composite key ie:  { Id: x.Id, Id2: x.Id2 };  
-`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return { Id: x.Id, Id2: x.Id2;});`  
-
 **Methods**  
 Below are the list of the rest of the methods we have in the library  
 
@@ -229,6 +211,26 @@ If I have a scenario where I might have a filter / may not. I can declare the ar
 
 //grab the results  
 `var results = query.ToArray();`
+
+***
+### Other Collection Types
+***
+**Dictionaries**  
+Instead of calling .ToArray() you can push the results to a dictionary. The function passed into the ToDictionary is the dictionary key selector.  
+`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return x.id;});`
+
+
+**A dictionary has the following methods**  
+     * ContainsKey(key value to test) - Returns true / false if the key value exists in the dictionary  
+     * Count - Returns int. How many items exist in the dictionary  
+     * GetItem(key value to get) - Returns the value of the dictionary if its exists. Returns null if we can't find the item in the dictionary.  
+     * Keys() - Gets all the keys in the dictionary and returns them. Array Of Keys  
+     * Values() - Gets all the values in the dictionary and returns them. Array Of Values  
+     * GetAllItems() - Gets all the key / value pairs in the dictionary. Array Of TKey and TValue (Key value pair)  
+
+_Additional Dictionary Information_  
+Dictionaries support a composite key ie:  { Id: x.Id, Id2: x.Id2 };  
+`var myDictionary = _Array.Where(function (x) { return x.id > 5; }).ToDictionary(function(x){ return { Id: x.Id, Id2: x.Id2;});`  
 
 ***
 **Hash Sets**
