@@ -253,6 +253,37 @@ If I have a scenario where I might have a filter / may not. I can declare the ar
      var results = query.ToArray();
 
 ***
+### Async Functionality
+***
+Async is used to offload any query off of the UI thread to prevent freezing and slowness on the site. The implementation uses Html 5 Web Workers. If a user is using an older browser, JLinq will fallback to the normal ToArray() method to complete the query results.
+
+_Note: In most cases the performance will be identical or slower. The goal is to offload the data not have a faster throughput. asynchronous vs parallelism_
+
+Syntax:  
+
+        //build my query.       
+        var query = UnitTestFramework._Array.Where(x => x.Id == 1 || x.Id == 2);
+
+        //let's to run this query in a web worker. 
+        var runQuery = query.ToArrayAsync(function(result)
+                                      {
+                                            //do something with the result array
+                                      }, function(errorMessageObject){
+                                            //do something if there is an error. Web worker produces silent error without handler
+                                      }, 'http://MyWebSite/Scripts/JLinq.js');
+
+**ToArrayAsync Parameters:**
+
+1. **SuccessCallBack:** The callback that runs once the query has completed. The return parameter is the result of the query [an array of T]
+
+2. **ErrorCallBack:** Web workers provide silent errors. Thus when an error is raised, we return whatever error information we can back to the main thread.
+
+3. **JLinqUrlPath:** The web worker needs a reference to JLinq.js. So provide the path so we can run an importScripts to bring in JLinq.js
+
+
+_Notes: Web Workers can't touch the dom, create alerts, etc. Please check the limitations of web workers._
+
+***
 ### Other Collection Types
 ***
 **Dictionaries**  
