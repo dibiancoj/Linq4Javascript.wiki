@@ -281,7 +281,7 @@ Syntax:
 3. **JLinqUrlPath:** The web worker needs a reference to JLinq.js. So provide the path so we can run an importScripts to bring in JLinq.js
 
 
-_Notes: Web Workers can't touch the dom, create alerts, etc. Please check the limitations of web workers._
+_Notes: Web Workers can't touch the dom, create alerts, etc. Please check the limitations of web workers. So don't do anything weird like Array.Where(function(x) { x == 2 ? Alert('It Is 2');return true : return false; });_
 
 ***
 ### Other Collection Types
