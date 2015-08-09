@@ -137,7 +137,7 @@ Example: `var distinctIds = _Array.Distinct(function(x){ return x.id; }).ToArray
 
 * Min(): number   
 Description:  Returns the min number in the collection.      
-Example: `var minId =  _Array.Select(returns the min number in the collection function(x){ return x.id; }).Min();`  
+Example: `var minId =  _Array.Select(function(x){ return x.id; }).Min();`  
 
 * Max(): number   
 Description: Returns the max number in the collection.   
