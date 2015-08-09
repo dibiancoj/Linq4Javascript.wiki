@@ -141,7 +141,7 @@ Example: `var minId =  _Array.Select(function(x){ return x.id; }).Min();`
 
 * Max(): number   
 Description: Returns the max number in the collection.   
-Example: `var maxId =  _Array.Select(function(x){return x.id;}).Max();`  
+Example: `var maxId =  _Array.Select(function(x){ return x.id;}).Max();`  
 
 * Sum(): number   
 Description: Returns the sum of the numbers in the collection.   
