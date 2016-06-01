@@ -183,6 +183,12 @@ Example:
 
      `var avgerageOfIds = _Array.Select(function(x){ return x.id; }).Average();`  
 
+* ElementAt(number): T?      
+Description: Returns the element at the specified index. Null if the index does not exist.   
+Example: 
+
+     `var my2Items = _Array.Where(function (x) { return x.id > 5; }).ElementAt(2);`  
+
 * GroupBy(function(T): TGroupByField(any)) : Query(TGroupByField, T)      
 Description Returns an array of Keys with an array of items in that key.   
 Example: 
