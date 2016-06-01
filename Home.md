@@ -184,7 +184,7 @@ Example:
      `var avgerageOfIds = _Array.Select(function(x){ return x.id; }).Average();`  
 
 * ElementAt(IndexToReturn: number): T       
-Description: Returns the element at the specified index. Will throw the following error if the index is greater then the size of the query result: 'ArgumentOutOfRangeException. The size of the collection is less then the index specified. There are only _QueryResultLength_' + ' elements in the query.'   
+Description: Returns the element at the specified index. Will throw the following error if the index is greater then the size of the query result: 'ArgumentOutOfRangeException. The size of the collection is less then the index specified. There are only _QueryResultLength_' + ' elements in the query.'. Use ElementAtDefault if you don't want an error to be raised. 
 Example: 
 
      `var elementAtIndex2 = _Array.Where(function (x) { return x.id > 5; }).ElementAt(2);`  
