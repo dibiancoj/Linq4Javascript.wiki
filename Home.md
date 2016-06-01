@@ -183,11 +183,17 @@ Example:
 
      `var avgerageOfIds = _Array.Select(function(x){ return x.id; }).Average();`  
 
-* ElementAt(IndexToReturn: number): Nullable(T)        
-Description: Returns the element at the specified index. Null if the index does not exist.   
+* ElementAt(IndexToReturn: number): T       
+Description: Returns the element at the specified index. Will throw the following error if the index is greater then the size of the query result: 'ArgumentOutOfRangeException. The size of the collection is less then the index specified. There are only _QueryResultLength_' + ' elements in the query.'   
 Example: 
 
-     `var my2Items = _Array.Where(function (x) { return x.id > 5; }).ElementAt(2);`  
+     `var elementAtIndex2 = _Array.Where(function (x) { return x.id > 5; }).ElementAt(2);`  
+
+* ElementAtDefault(IndexToReturn: number): Nullable(T)        
+Description: Returns the element at the specified index. Will return null if the index is greater then the size of the query. 
+Example: 
+
+       `var elementAtIndex2 = _Array.Where(function (x) { return x.id > 5; }).ElementAtDefault(2);`  
 
 * GroupBy(function(T): TGroupByField(any)) : Query(TGroupByField, T)      
 Description Returns an array of Keys with an array of items in that key.   
