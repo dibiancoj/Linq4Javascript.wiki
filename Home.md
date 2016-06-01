@@ -183,7 +183,7 @@ Example:
 
      `var avgerageOfIds = _Array.Select(function(x){ return x.id; }).Average();`  
 
-* ElementAt(number): Nullable(T)        
+* ElementAt(IndexToReturn: number): Nullable(T)        
 Description: Returns the element at the specified index. Null if the index does not exist.   
 Example: 
 
