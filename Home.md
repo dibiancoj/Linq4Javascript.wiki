@@ -243,7 +243,7 @@ Example:
 
      `var myFirstItem = _Array.Single(function (x) { return x.id == 5; });`  
 
-* Concat(function(T): Array(T): Query(T)        
+* Concat(function(T): Array(T) | Or Query(T): Query(T)        
 Description: Combines both sets of data into one dataset.   
 Note: Concat *does not* removes duplicate values    
 Example: 
@@ -251,35 +251,22 @@ Example:
      `var myConcatResult = _Array.Concat(_AnotherArray);`  
 or Example 2: 
 
-     `var myConcatResult = _Array.Where(x => x.Id == 1).Concat(_AnotherArray);`  
+     `var myConcatResult = _Array.Where(x => x.Id == 1).Concat(_AnotherQuery);`  
 
-* ConcatQuery(function(T): Iterator(T)): Query(T)           
-Description: Combines both sets of data into one dataset.   
-Note: Concat *does not* removes duplicate values    
-Example: 
-
-     `var myConcatQuery = _Array.ConcatQuery(_AnotherArray.Where(x => x.Id == 1));`  
-or Example2: 
-
-     `var myConcatQuery = _Array.Where(x => x.Id == 1).ConcatQuery(_AnotherArray.Where(x => x.Id == 1));`  
-
-* Union(function(T): Array(T)): Query(T)         
+* Union(function(T): Array(T) | Query(T)): Query(T)         
 Description: Combines both sets of data into one dataset. Removes any duplicate items.   
 Example: 
 
      `var myUnionResult = _Array.Union(_AnotherArray);`  
 or Example2: 
 
-     `var myUnionResult = _Array.Where(x => x.Id == 1).Union(_AnotherArray);`  
+     `var myUnionResult = _Array.Where(x => x.Id == 1).Union(_AnotherQuery);` 
 
-* UnionQuery(function(T): Iterator(T)): Query(T)        
-Description: Combines both sets of data into one dataset. Removes any duplicate items.   
+* Join(OuterArray Or Query, function(I): InnerTablePropertySelector, function(O): OuterTablePropertySelector, function(I,O): Creates the join record where I is the inner table and O is the outer table.
+Description: Will join 2 datasets by a key and will create a new row based on the 2 records that match. Similar to a Sql inner join 
 Example: 
 
-     `var myUnionResult = _Array.UnionQuery(_AnotherArray.Where(x => x.Id == 1));`  
-or Example2: 
-
-     `var myUnionResult = _Array.Where(x => x.Id == 1).UnionQuery(_AnotherArray.Where(x => x.Id == 1));`  
+     `var mySkipWhileResult=  _Array.Join(_OuterArray, x => x.Id, y => y.Id, (x,y) => { Id: x.Id, StateName: y.Description);`  
 
 * SkipWhile(function(T): boolean): Query(T)         
 Description: Will Bypasses elements in a sequence as long as a specified condition is true and then returns the remaining elements. "Where" will return everything that meet the condition. SkipWhile will find the first element where the condition is met, and return the rest of the elements.   
