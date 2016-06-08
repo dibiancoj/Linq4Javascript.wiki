@@ -268,6 +268,8 @@ Example:
 
      `var mySkipWhileResult=  _Array.Join(_OuterArray, x => x.Id, y => y.Id, (x,y) => { Id: x.Id, StateName: y.Description);`  
 
+Note: Not supported in async mode yet.
+
 * SkipWhile(function(T): boolean): Query(T)         
 Description: Will Bypasses elements in a sequence as long as a specified condition is true and then returns the remaining elements. "Where" will return everything that meet the condition. SkipWhile will find the first element where the condition is met, and return the rest of the elements.   
 Example: 
