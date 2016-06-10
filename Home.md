@@ -270,6 +270,14 @@ Example:
 
 Note: Not supported in async mode yet.
 
+* GroupJoin(OuterArray Or Query, function(I): InnerTablePropertySelector, function(O): OuterTablePropertySelector, function(I,O[]): Creates the join record where I is the inner table and O is an arry of records from the outer table.
+Description: Will join 2 datasets by a key and will create a new row based on the 2 records that match.
+Example: 
+
+     `var mySkipWhileResult=  _Array.GroupJoin(_OuterArray, x => x.Id, y => y.Id, (x,y) => { Id: x.Id, StateName: y.Description);`  
+
+Note: Not supported in async mode yet.
+
 * SkipWhile(function(T): boolean): Query(T)         
 Description: Will Bypasses elements in a sequence as long as a specified condition is true and then returns the remaining elements. "Where" will return everything that meet the condition. SkipWhile will find the first element where the condition is met, and return the rest of the elements.   
 Example: 
