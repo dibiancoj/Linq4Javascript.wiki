@@ -150,7 +150,7 @@ Example:
 Description: Will return the DefaultValue passed in when no elements are found in the query.
 Example: 
 
-     `var myQuery = _Array.Where(x => x.Id == 4 || x.Id == 5).DefaultIfEmpty({Id: 5, Txt: 'DefaultItem').ToArray();`  
+     `var myQuery = _Array.Where(x => x.Id == 4 || x.Id == 5).DefaultIfEmpty({Id: 5, Txt: 'DefaultItem');`  
 
 * Last(function(T): boolean): T   
 Description: Returns the last item in the collection that evaluates to true.   
