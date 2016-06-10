@@ -146,6 +146,12 @@ Example:
 
      `var hasItem = _Array.Where(function (x) { return x.id > 5; }).Any(function(x){ return x.id < 50; });`  
 
+*  DefaultIfEmpty(DefaultValue: T): Query(T)   
+Description: Will return the DefaultValue passed in when no elements are found in the query.
+Example: 
+
+     `var myQuery = _Array.Where(x => x.Id == 4 || x.Id == 5).DefaultIfEmpty({Id: 5, Txt: 'DefaultItem').ToArray();`  
+
 * Last(function(T): boolean): T   
 Description: Returns the last item in the collection that evaluates to true.   
 Note: You don't have to pass in a function. This will just return the last item in the collection / query.    
