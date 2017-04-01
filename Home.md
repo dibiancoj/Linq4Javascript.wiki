@@ -55,9 +55,11 @@ How do I get my results from my query above?
 **Chaining Methods**  
 You can chain query methods together. No data will be evaluated until ToArray() or the .Next() method is called. 
 This method when ToArray() or .Next() is called would return an array of ints. (id is an int off of my object in the collection)  
-     var myQuery = _Array.Where(function (x) { return x.id > 5; }).Select(function(x){ return { x.id;});  
+     
+      var myQuery = _Array.Where(function (x) { return x.id > 5; }).Select(function(x){ return { x.id;}); 
+ 
+Or I could split my queries such as the following:  
 
-     //Or I could split my queries such as the following:  
      //build the start of my query
      var myQuery = _Array.Where(function (x) { return x.id > 5; })
 
